@@ -1,0 +1,16 @@
+use mydb;
+
+-- 4
+
+WITH temp AS (
+	SELECT * 
+	FROM order_details o 
+	WHERE o.quantity > 10)
+SELECT 
+	temp.order_id, 
+AVG 
+	(temp.quantity) avg_qty
+FROM 
+	temp
+GROUP BY
+	temp.order_id

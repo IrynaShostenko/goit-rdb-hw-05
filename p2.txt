@@ -1,0 +1,10 @@
+use mydb;
+
+-- 2
+
+select od.*
+from order_details od
+where order_id in 
+(select id 
+from orders o 
+where o.shipper_id=3);

@@ -1,0 +1,26 @@
+use mydb;
+-- 5
+DROP FUNCTION IF EXISTS DivideQty;
+
+DELIMITER //
+
+CREATE FUNCTION DivideQty (
+quantity FLOAT,
+num FLOAT
+) 
+RETURNS FLOAT
+DETERMINISTIC 
+
+BEGIN
+    DECLARE result FLOAT;
+    SET result = quantity / num;
+    RETURN result;
+END //
+
+DELIMITER ;
+
+SELECT 
+    quantity,
+    DivideQty(quantity, 1.2) AS divided_value
+FROM 
+    order_details;
